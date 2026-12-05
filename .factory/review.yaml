@@ -1,0 +1,26 @@
+# Repository defaults for Droid automated PR review.
+# Read from the PR's base commit; changes apply after they merge to the target branch.
+# Schema: https://docs.factory.com/automations/code-review-ci#base-branch-configuration
+
+automatic_review: true
+automatic_security_review: true
+
+review_depth: deep
+review_incremental: true
+
+review_summary: comment
+
+fail_on_severity: P1
+
+review_max_auto_runs: 5
+
+# A custom list replaces the built-in defaults rather than extending them.
+review_ignore_paths:
+  - "**/*.lock"
+  - "**/*.lockb"
+  - "**/package-lock.json"
+  - "**/pnpm-lock.yaml"
+  - "**/go.sum"
+  - "**/dist/**"
+  - "**/build/**"
+  - "**/coverage/**"
